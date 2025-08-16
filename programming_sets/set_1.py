@@ -2,66 +2,83 @@
 
 This assignment will familiarize you with Python's basics.
 '''
-import math
-
 def savings(gross_pay, tax_rate, expenses):
-    """
-    Function that calculates the money remaining after taxes and expenses.
+    '''Compute Remaining Pay.
 
-    Parameters:
+    Calculates how much money an employee keeps after taxes and expenses.
+
+    Process:
+        1. Apply the tax rate to gross pay and round down.
+        2. Subtract the expenses from the after-tax amount.
+
+    Parameters
     gross_pay: int
-        Gross salary earned in one pay period.
+        Total earnings before deductions (in centavos)
     tax_rate: float
-        The tax rate for a particular pay period (a number between 0 and 1).
+        Tax rate as a decimal (ex: 0.12 for 12%)
     expenses: int
-        Expenses paid in a pay period.
+        Expenses to be deducted (in centavos)
 
-    Returns:
-    int: Money remaining after taxes and expenses.
-    """
-    after_tax = math.floor(gross_pay * (1 - tax_rate))
-    remaining = after_tax - expenses
-    return remaining
+    Returns
+    int
+        Amount left after taxes and expenses
+    '''
+    x = int(gross_pay * (1 - tax_rate))
+    x = x - expenses
+    return int(x)
 
 
 def material_waste(total_material, material_units, num_jobs, job_consumption):
-    """
-    Function that calculates how much material input will be wasted after
-    running a number of jobs that consume a set amount of material.
+    '''Determine Material Leftover.
 
-    Parameters:
+    Computes how much material remains after performing a number of jobs.
+
+    Steps:
+        1. Multiply number of jobs by material used per job.
+        2. Subtract total used material from the total available.
+        3. Return as a string with units (no space between number and unit).
+
+    Parameters
     total_material: int
-        Total material available.
+        Starting material amount
     material_units: str
-        Units of the material (e.g., "kg", "L", "m").
+        Unit of measurement (ex: "kg", "L")
     num_jobs: int
-        Number of jobs to run.
+        Number of jobs performed
     job_consumption: int
-        Material consumption per job.
+        Material used per job
 
-    Returns:
-    str: Remaining material with units (e.g., "10kg").
-    """
-    consumed = num_jobs * job_consumption
-    waste = total_material - consumed
-    return str(waste) + material_units
+    Returns
+    str
+        Remaining material with its unit (ex: "10kg")
+    '''
+    x = num_jobs * job_consumption
+    x = total_material - x
+    return str(x) + str(material_units)
 
 
 def interest(principal, rate, periods):
-    """
-    Function that calculates the final value of an investment based on
-    simple interest.
+    '''Calculate Final Investment.
 
-    Parameters:
+    Computes the final amount of an investment using simple interest.
+
+    Steps:
+        1. Multiply principal by rate and number of periods to get interest.
+        2. Add interest to the principal.
+        3. Round down to nearest whole unit.
+
+    Parameters
     principal: int
-        The principal amount invested.
+        Initial investment amount (in centavos)
     rate: float
-        Interest rate per period (a number between 0 and 1).
+        Interest rate per period as a decimal (ex: 0.05 for 5%)
     periods: int
-        Number of periods the money is invested for.
+        Number of periods invested
 
-    Returns:
-    int: Final value of the investment after interest, rounded down.
-    """
-    final_value = principal + (principal * rate * periods)
-    return math.floor(final_value)
+    Returns
+    int
+        Final investment value after interest
+    '''
+    x = principal * (rate * periods)
+    x = principal + x
+    return int(x)
